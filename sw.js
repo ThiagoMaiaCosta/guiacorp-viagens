@@ -1,9 +1,11 @@
-const CACHE_NAME = "guiacorp-pwa-v2";
+const CACHE_NAME = "guiacorp-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -26,7 +28,6 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = event.request.url;
-  // Sempre busca dados ao vivo do Google Apps Script e IBGE
   if (url.includes("script.google.com") || url.includes("servicodados.ibge.gov.br")) {
     return;
   }
